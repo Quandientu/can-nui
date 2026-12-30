@@ -70,6 +70,6 @@ const kieu={jpg:'image/jpeg',png:'image/png',mp3:'audio/mpeg'};
 const url=(b,t)=>new Promise(x=>{const f=new FileReader();f.onload=()=>x(f.result);f.readAsDataURL(new Blob([b],{type:t}))});
 const tai=async()=>{n=0;const K=await Promise.all(DS.map(d=>mot(d[0]))),A=new Uint8Array(DAI);let o=0;for(const k of K){const b=atob(k);for(let i=0;i<b.length;i++)A[o++]=b.charCodeAt(i)}if(o!==DAI)throw 0;
 const B=self.__B={};await Promise.all(ML.map(async([f,o,l])=>{const k=f.slice(f.lastIndexOf('.')+1),b=A.slice(o,o+l);B[f]=kieu[k]?await url(b,kieu[k]):b}));
-so.textContent='Đang dựng núi';const s=document.createElement('script');s.src='game.js';s.onerror=hong;document.body.append(s);const g=setInterval(()=>{if(self.__g){clearInterval(g);Q.style.transition='opacity .4s';setTimeout(()=>Q.style.opacity=0,450);setTimeout(()=>Q.remove(),900)}},100)};
+so.textContent='Đang dựng núi';const s=document.createElement('script');s.src='game.js';s.onerror=hong;document.body.append(s);const g=setInterval(()=>{if(self.__g){clearInterval(g);Q.style.transition='opacity .4s';setTimeout(()=>{Q.style.opacity=0;Q.style.pointerEvents='none'},450);setTimeout(()=>Q.remove(),900)}},100)};
 const hong=()=>{so.innerHTML='<button>Mạng yếu, bấm để tải lại</button>';so.firstChild.onclick=()=>{so.textContent='Đang mài răng';tai().catch(hong)}};
 if(!document.createElement('canvas').getContext('webgl2')||!self.DecompressionStream)so.textContent='Máy này cũ quá, mở bằng Chrome mới giúp cụ nhé';else tai().catch(hong)}</script></body></html>
